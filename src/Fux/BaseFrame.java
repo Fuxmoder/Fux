@@ -100,7 +100,7 @@ public class BaseFrame extends Frame {
             lernenButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    System.out.println("INOP");
+                    new LernenWindow();
                 }
             });
             
