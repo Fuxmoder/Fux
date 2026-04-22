@@ -10,7 +10,7 @@ public class BaseFrame extends Frame {
             public void windowClosing(WindowEvent e) {
             try {
                 Main.endProgramm();
-            } catch (MotQException e1) {
+            } catch (MotQException | LernenException e1) {
                 e1.printStackTrace();
             }
             }}
@@ -82,7 +82,7 @@ public class BaseFrame extends Frame {
                 public void actionPerformed(ActionEvent e) {
                     try {
                             Main.endProgramm();
-                        } catch (MotQException e1) {
+                        } catch (MotQException | LernenException e1) {
                             e1.printStackTrace();
                         }
                 }

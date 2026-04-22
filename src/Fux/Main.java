@@ -7,24 +7,33 @@ public class Main {
 
     protected static String Filepath = ".\\src\\data\\MotQdata.meow";
     protected static MotivationalQList MotQList;
+    protected static String FilepathLernen = ".\\scr\\data\\LernenData.woof";
+    protected static LernenList lernenList;
     protected static Frame baseFrame;
 
-    public static void main (String [] woof) throws MotQException {
+    public static void main (String [] woof) throws MotQException, LernenException {
         
         MotQList = MotQPersistence.loadMotQ(Filepath);
         System.out.println(MotQList.nextFreeIndex);
         MotQList.PrintList();
+        
+        lernenList = LernenPersistence.loadLernen(FilepathLernen);
 
         baseFrame = new BaseFrame();  
     }
 
-protected static void endProgramm() throws MotQException {
+protected static void endProgramm() throws MotQException, LernenException {
     MotQList.PrintList();
     try {
         MotQPersistence.saveMotQ(MotQList);
-        System.out.println("Gespeichert!");
+        System.out.println("MotQ Gespeichert!");
+        LernenPersistence.saveLernen(lernenList);
+        System.out.println("Lernen Gespeichert!");
     } catch (MotQException e) {
-        System.out.println("Speicherfehler!");
+        System.out.println("MotQ Speicherfehler!");
+        e.printStackTrace();
+    } catch (LernenException e) {
+        System.out.println("Lernen Speicherfehler!");
         e.printStackTrace();
     } finally {
         System.exit(0);

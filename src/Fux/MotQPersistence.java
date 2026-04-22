@@ -45,7 +45,7 @@ public class MotQPersistence implements Serializable {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(Main.Filepath));
             oos.writeObject(list);
-            System.out.println("Liste Gespeichert");
+            System.out.println("MotQ Liste Gespeichert");
         } catch (IOException e) {
             throw new MotQException(e);
         } finally {
@@ -60,28 +60,3 @@ public class MotQPersistence implements Serializable {
         
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
