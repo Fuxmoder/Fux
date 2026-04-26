@@ -4,6 +4,8 @@ import java.awt.event.*;
 
 public class LernenWindow extends Frame {
     
+    private List list;
+    
     public LernenWindow() {
         class closingBeobachter extends WindowAdapter{
             @Override
@@ -20,7 +22,7 @@ public class LernenWindow extends Frame {
         
         CustomItemListener listItemListener = new CustomItemListener();
         
-        List list = new List(20, false);
+        list = new List(20, false);
         
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -105,5 +107,9 @@ public class LernenWindow extends Frame {
         
 
         setVisible(true);
+    }
+    
+    public void repaintComponents() {
+        this.list.repaint();
     }
 }

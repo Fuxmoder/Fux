@@ -5,7 +5,7 @@ import java.awt.event.*;
 
 public class LernenErstellenWindow extends Dialog {
 
-    public LernenErstellenWindow(Frame owner) {
+    public LernenErstellenWindow(LernenWindow owner) {
         super(owner);
         class ClosingBeobachter extends WindowAdapter {
             @Override
@@ -29,6 +29,7 @@ public class LernenErstellenWindow extends Dialog {
                 owner.repaint();
                 dispose();
                 new LernenBearbeitenWindow(owner, Main.lernenList.getObject(postionOfNewObject));
+                owner.repaintComponents();
             }
         });
         

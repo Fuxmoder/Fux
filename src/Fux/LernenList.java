@@ -1,8 +1,10 @@
 package Fux;
 
+import java.io.Serializable;
+
 // Arraylist of the LernenObjects to display in LernenWindow to choose the theme from
 
-public class LernenList {
+public class LernenList implements Serializable {
     
     public LernenObject lernenListArray[];
     private int nextFreeIndex;
@@ -12,18 +14,18 @@ public class LernenList {
         nextFreeIndex = 0;
     }
     
-    public void AddToList(LernenObject o) {
+    public int AddToList(LernenObject o) {
             if (nextFreeIndex == (lernenListArray.length- 1)) {
                 addSize();
             }
-            
+           int position = nextFreeIndex;
            lernenListArray[nextFreeIndex] = o;
            nextFreeIndex++;
+           return position;
         }
     
     public LernenObject getObject(int auswahl) {
         LernenObject takenObject = this.lernenListArray[auswahl];
-        
         return takenObject;
         
     }
@@ -37,6 +39,5 @@ public class LernenList {
             lernenListArray = NewArray;
         }
     }
-    
     
 }
