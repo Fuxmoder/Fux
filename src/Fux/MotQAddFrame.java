@@ -1,6 +1,4 @@
 package Fux;
-import java.awt.Dialog;
-import java.awt.TextField;
 import java.awt.*;
 import java.awt.event.*;
 

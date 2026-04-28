@@ -1,5 +1,5 @@
 package Fux;
-import java.awt.*;
+import java.awt.Frame;
 
 public class OnlineWindow extends Frame {
     

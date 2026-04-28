@@ -1,5 +1,6 @@
 package Fux;
-import java.awt.*;
+import java.awt.Dialog;
+import java.awt.Frame;
 
 public class LernenRunningWindow extends Dialog {
 

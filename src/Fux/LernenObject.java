@@ -8,6 +8,7 @@ public class LernenObject implements Serializable {
     String FragenList[];
     String AntwortenList[];
     int nextFreeIndex;
+    int Wert;  //variable gibt an wie oft diese Frage in der Lernenfunktion wiederholt werden soll. Höher entspricht weniger oft.
     
     
     public LernenObject(String titel) {
@@ -15,6 +16,7 @@ public class LernenObject implements Serializable {
         this.FragenList = new String[10];
         this.AntwortenList = new String[10];
         this.nextFreeIndex = 0;
+        this.Wert =0;
     }
     
     public void addQuestion(String frage, String antwort) {

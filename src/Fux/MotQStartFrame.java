@@ -1,12 +1,11 @@
 package Fux;
 import java.awt.*;
 import java.awt.event.*;
-import java.awt.GridBagConstraints;
 
 public class MotQStartFrame extends Frame {
 
     public MotQStartFrame() {
-        super("woof");
+        super("woof"); //titel des Frame
         class ClosingBeobachter extends WindowAdapter {
             @Override
             public void windowClosing(WindowEvent e) {

@@ -20,16 +20,16 @@ public class LernenErstellenWindow extends Dialog {
         setLocation(300, 300);
         
         TextField titel = new TextField("Titel", 40);
+        titel.setEditable(true);
         titel.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String eingabe = ((TextField) e.getSource()).getText();
                 LernenObject newLernenObject = new LernenObject(eingabe);
                 int postionOfNewObject = Main.lernenList.AddToList(newLernenObject);
-                owner.repaint();
+                owner.repaintList();
                 dispose();
                 new LernenBearbeitenWindow(owner, Main.lernenList.getObject(postionOfNewObject));
-                owner.repaintComponents();
             }
         });
         

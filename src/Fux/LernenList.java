@@ -7,11 +7,11 @@ import java.io.Serializable;
 public class LernenList implements Serializable {
     
     public LernenObject lernenListArray[];
-    private int nextFreeIndex;
+    public int nextFreeIndex;
     
     public LernenList() {
-        lernenListArray = new LernenObject[10];
-        nextFreeIndex = 0;
+        this.lernenListArray = new LernenObject[10];
+        this.nextFreeIndex = 0;
     }
     
     public int AddToList(LernenObject o) {
@@ -37,6 +37,12 @@ public class LernenList implements Serializable {
         for (int i = 0; i <= nextFreeIndex; i++) {
             NewArray[i] = lernenListArray[i];
             lernenListArray = NewArray;
+        }
+    }
+    
+    public void printList() {
+        for (int i = 0; i > nextFreeIndex; i ++) {
+            System.out.println(getObject(i).titel);
         }
     }
     

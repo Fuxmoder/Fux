@@ -23,6 +23,11 @@ public class LernenWindow extends Frame {
         CustomItemListener listItemListener = new CustomItemListener();
         
         list = new List(20, false);
+        for (int i = 0; i < Main.lernenList.nextFreeIndex; i++) {
+            list.add(Main.lernenList.getObject(i).titel);
+        }
+        
+        
         
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -109,7 +114,21 @@ public class LernenWindow extends Frame {
         setVisible(true);
     }
     
-    public void repaintComponents() {
+    public void repaintList() {
+        this.list.removeAll();
+        for (int i = 0; i < Main.lernenList.nextFreeIndex; i++) {
+            this.list.add(Main.lernenList.getObject(i).titel);
+        }
         this.list.repaint();
+    }
+    
+    public GridBagConstraints makeGbc(int a, int b, int c, int d) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = a;
+        gbc.gridy = b;
+        gbc.gridheight = c;
+        gbc.gridwidth = d;
+        gbc.fill =GridBagConstraints.NONE;
+        return gbc;
     }
 }

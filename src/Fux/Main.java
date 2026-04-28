@@ -1,13 +1,13 @@
 package Fux;
 
-import java.awt.*;
+import java.awt.Frame;
 
 
 public class Main {
 
     protected static String Filepath = ".\\src\\data\\MotQdata.meow";
     protected static MotivationalQList MotQList;
-    protected static String FilepathLernen = ".\\scr\\data\\LernenData.woof";
+    protected static String FilepathLernen = ".\\src\\data\\LernenData.woof";
     protected static LernenList lernenList;
     protected static Frame baseFrame;
 
@@ -18,12 +18,14 @@ public class Main {
         MotQList.PrintList();
         
         lernenList = LernenPersistence.loadLernen(FilepathLernen);
+        lernenList.printList();
 
         baseFrame = new BaseFrame();  
     }
 
 protected static void endProgramm() throws MotQException, LernenException {
     MotQList.PrintList();
+    lernenList.printList();
     try {
         MotQPersistence.saveMotQ(MotQList);
         System.out.println("MotQ Gespeichert!");
