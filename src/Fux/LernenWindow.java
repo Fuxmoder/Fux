@@ -21,18 +21,12 @@ public class LernenWindow extends Frame {
         setLocation(250, 250);
         
         CustomItemListener listItemListener = new CustomItemListener();
-        
         list = new List(20, false);
         for (int i = 0; i < Main.lernenList.nextFreeIndex; i++) {
             list.add(Main.lernenList.getObject(i).titel);
         }
-        
-        
-        
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.gridheight = 1;
-        gbc.gridwidth = 3;
+        list.addItemListener(listItemListener);
+        gbc = makeGbc(0,0,1,4);
         gbc.fill = GridBagConstraints.BOTH;
         layout.setConstraints(list, gbc);
         add(list);
@@ -45,12 +39,7 @@ public class LernenWindow extends Frame {
                 new LernenRunningWindow(LernenWindow.this,  Main.lernenList.getObject(auswahl));
             }
         });
-        
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.gridheight = 1;
-        gbc.gridwidth = 1;
-        gbc.fill = GridBagConstraints.NONE;
+        gbc = makeGbc(0,1,1,1);
         layout.setConstraints(oeffnenButton, gbc);
         add(oeffnenButton);
         
@@ -60,15 +49,21 @@ public class LernenWindow extends Frame {
             public void actionPerformed(ActionEvent e) {
                new LernenErstellenWindow(LernenWindow.this);
             }
-        });
-        
-        gbc.gridx = 1;
-        gbc.gridy = 1;
-        gbc.gridheight = 1;
-        gbc.gridwidth = 1;
-        gbc.fill = GridBagConstraints.NONE;
+        });        
+        gbc = makeGbc(1,1,1,1);
         layout.setConstraints(erstellenButton, gbc);
         add(erstellenButton);
+        
+        Button zurueckButton = new Button("Zurück");
+        oeffnenButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+        gbc = makeGbc(2,1,1,1);
+        layout.setConstraints(zurueckButton, gbc);
+        add(zurueckButton);
         
         Button bearbeitenButton = new Button("bearbeiten");
         bearbeitenButton.addActionListener(new ActionListener() {
@@ -78,22 +73,9 @@ public class LernenWindow extends Frame {
                new LernenBearbeitenWindow(LernenWindow.this, Main.lernenList.getObject(auswahl));
             }
         });
-        
-        Button zurueckButton = new Button("Zurück");
-        oeffnenButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                dispose();
-            }
-        });
-        
-        gbc.gridx = 2;
-        gbc.gridy = 1;
-        gbc.gridheight = 1;
-        gbc.gridwidth = 1;
-        gbc.fill = GridBagConstraints.NONE;
-        layout.setConstraints(zurueckButton, gbc);
-        add(zurueckButton);
+        gbc = makeGbc(3,1,1,1);
+        layout.setConstraints(bearbeitenButton, gbc);
+        add(bearbeitenButton);
         
         addComponentListener(new ComponentAdapter() {
             @Override

@@ -103,15 +103,32 @@ public class BaseFrame extends Frame {
                     new LernenWindow();
                 }
             });
-            
-            gbc.gridx = 0;
-            gbc.gridy = 2;
-            gbc.gridheight = 1;
-            gbc.gridwidth = 1;
+            gbc = makeGbc(0,2,1,1);
             gbc.fill = GridBagConstraints.BOTH;
             layout.setConstraints(lernenButton, gbc);
             add(lernenButton);
+            
+            Button PunishButton = new Button("Punish");
+            PunishButton.addActionListener(new ActionListener () {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    
+                }
+            });
+            gbc = makeGbc(1,2,1,1);
+            gbc.fill = GridBagConstraints.BOTH;
+            layout.setConstraints(PunishButton, gbc);
+            add(PunishButton);
 
             setVisible(true);
 }
+    
+    public GridBagConstraints makeGbc(int a, int b, int c, int d) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = a;
+        gbc.gridy = b;
+        gbc.gridheight = c;
+        gbc.gridwidth = d;
+        return gbc;
+    }
 }
