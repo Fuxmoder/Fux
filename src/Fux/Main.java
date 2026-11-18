@@ -18,6 +18,7 @@ public class Main {
         MotQList.PrintList();
         
         lernenList = LernenPersistence.loadLernen(FilepathLernen);
+        System.out.println(lernenList.nextFreeIndex);
         lernenList.printList();
 
         baseFrame = new BaseFrame();  

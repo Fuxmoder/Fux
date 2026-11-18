@@ -37,10 +37,7 @@ public class BaseFrame extends Frame {
             });
             
             Label Willkommen = new Label("Willkommen im Fuxprogramm!");
-            gbc.gridx = 0;
-            gbc.gridy = 0;
-            gbc.gridheight = 1;
-            gbc.gridwidth = 3;
+            makeGbc(0,0,1,3);
             gbc.fill = GridBagConstraints.BOTH;
             gbc.anchor = GridBagConstraints.CENTER;
             layout.setConstraints(Willkommen, gbc);
@@ -53,10 +50,7 @@ public class BaseFrame extends Frame {
                     new MotQStartFrame();
                 }
             });
-            gbc.gridx = 0;
-            gbc.gridy = 1;
-            gbc.gridheight = 1;
-            gbc.gridwidth = 1;
+            makeGbc(0,1,1,1);
             gbc.fill = GridBagConstraints.BOTH;
             layout.setConstraints(MotQStart, gbc);
             add(MotQStart);
@@ -68,10 +62,7 @@ public class BaseFrame extends Frame {
                     System.out.println("INOP");
                 }
             });
-            gbc.gridx = 1;
-            gbc.gridy = 1;
-            gbc.gridheight = 1;
-            gbc.gridwidth = 1;
+            makeGbc(1,1,1,1);
             gbc.fill = GridBagConstraints.BOTH;
             layout.setConstraints(Online, gbc);
             add(Online);
@@ -87,10 +78,7 @@ public class BaseFrame extends Frame {
                         }
                 }
             });
-            gbc.gridx = 2;
-            gbc.gridy = 1;
-            gbc.gridheight = 1;
-            gbc.gridwidth = 1;
+            makeGbc(2,1,1,1);
             gbc.fill = GridBagConstraints.BOTH;
             gbc.anchor = GridBagConstraints.WEST;
             layout.setConstraints(exitButton, gbc);

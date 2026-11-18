@@ -21,7 +21,7 @@ public class LernenObject implements Serializable {
     
     public void addQuestion(String frage, String antwort) {
         
-        if (FragenList.length == nextFreeIndex + 1) {
+        if (FragenList.length == nextFreeIndex) {
             addSize();
         }
         
@@ -58,11 +58,11 @@ public class LernenObject implements Serializable {
         String [] NewArray1 = new String[newSize];
         String [] NewArray2 = new String[newSize];
         
-        for (int i = 0; i <= nextFreeIndex; i++) {
+        for (int i = 0; i < nextFreeIndex; i++) {
             NewArray1[i] = FragenList[i];
             NewArray2[i] = AntwortenList[i];
-            FragenList = NewArray1;
-            AntwortenList = NewArray2;
         }
+        FragenList = NewArray1;
+        AntwortenList = NewArray2;
     }
 }

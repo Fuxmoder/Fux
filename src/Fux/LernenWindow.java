@@ -37,6 +37,7 @@ public class LernenWindow extends Frame {
             public void actionPerformed(ActionEvent e) {
                 int auswahl = listItemListener.selecteditem;
                 new LernenRunningWindow(LernenWindow.this,  Main.lernenList.getObject(auswahl));
+                System.out.println("geöffnet");
             }
         });
         gbc = makeGbc(0,1,1,1);

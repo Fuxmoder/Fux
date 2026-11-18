@@ -18,18 +18,18 @@ public class LernenFrageBearbeitenWindow extends Frame {
         addWindowListener(new ClosingBeobachter());
         setLocation(400,400);
         
-        TextField FrageTextField = new TextField(o.FragenList[position]);
-        FrageTextField.setEditable(true);
+        TextArea FrageTextArea = new TextArea(o.FragenList[position]);
+        FrageTextArea.setEditable(true);
         gbc = makeGbc(0,0,1,1);
         gbc.fill = GridBagConstraints.BOTH;
-        layout.setConstraints(FrageTextField, gbc);
-        FrageTextField.addActionListener(new ActionListener() {
+        layout.setConstraints(FrageTextArea, gbc);
+        FrageTextArea.addTextListener(new TextListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                o.FragenList[position] = ((TextField) e.getSource()).getText();
+            public void textValueChanged(TextEvent e) {
+                o.FragenList[position] = ((TextArea) e.getSource()).getText();
             }
         });
-        add(FrageTextField);
+        add(FrageTextArea);
 
         
         TextField AntwortTextField = new TextField(o.AntwortenList[position]);

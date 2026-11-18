@@ -82,9 +82,7 @@ public class LernenNeueFrageWindow extends Dialog {
     }
     
     private void saveEntry (String frage, String antwort, LernenObject o) {
-        o.FragenList[o.nextFreeIndex] = frage;
-        o.AntwortenList[o.nextFreeIndex] =antwort;
-        o.nextFreeIndex++;
+        o.addQuestion(frage, antwort);
     }
     
      class AntwortWindow extends Dialog {
