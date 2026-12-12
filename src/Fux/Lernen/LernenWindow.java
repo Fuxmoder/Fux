@@ -76,7 +76,8 @@ public class LernenWindow extends Frame {
             @Override
             public void actionPerformed(ActionEvent e) {
                int auswahl = listItemListener.selecteditem;
-               new LernenBearbeitenWindow(LernenWindow.this, Main.lernenList.getObject(auswahl));
+               String auswahlString = Main.lernenTitleList.get(auswahl);
+               new LernenBearbeitenWindow(LernenWindow.this, auswahlString);
             }
         });
         gbc = makeGbc(3,1,1,1);
@@ -104,8 +105,9 @@ public class LernenWindow extends Frame {
     
     public void repaintList() {
         this.list.removeAll();
-        for (int i = 0; i < Main.lernenList.nextFreeIndex; i++) {
-            this.list.add(Main.lernenList.getObject(i).titel);
+        ListIterator<String> lernenTitleListIterator = Main.lernenTitleList.listIterator();
+        while (lernenTitleListIterator.hasNext()) {
+            list.add(lernenTitleListIterator.next());
         }
         this.list.repaint();
     }
